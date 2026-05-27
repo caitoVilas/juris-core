@@ -1,0 +1,51 @@
+services:
+  # 1. Base de Datos para JurisCore
+  postgres:
+    image: postgres:16-alpine
+    container_name: juris-postgres
+    environment:
+      POSTGRES_DB: juris_core_db
+      POSTGRES_USER: juris_admin
+      POSTGRES_PASSWORD: juris_secure_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - juris-network
+
+  # 2. Motor de Métricas (Prometheus)
+#  prometheus:
+#    image: prom/prometheus:latest
+#    container_name: juris-prometheus
+#    volumes:
+#      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+#    ports:
+#      - "9090:9090"
+#    networks:
+#      - juris-network
+#    extra_hosts:
+#      - "host.docker.internal:host-gateway" # Permite conectar con Spring Boot ejecutándose fuera de Docker
+#
+#  # 3. Visualización de Tableros (Grafana)
+#  grafana:
+#    image: grafana/grafana:latest
+#    container_name: juris-grafana
+#    ports:
+#      - "3000:3000"
+#    environment:
+#      - GF_SECURITY_ADMIN_PASSWORD=admin # Contraseña temporal para desarrollo
+#    volumes:
+#      - grafana_data:/var/lib/grafana
+#    networks:
+#      - juris-network
+#    depends_on:
+#      - prometheus
+
+volumes:
+  postgres_data:
+  grafana_data:
+
+networks:
+  juris-network:
+    driver: bridge
