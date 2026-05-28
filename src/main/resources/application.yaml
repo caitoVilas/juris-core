@@ -1,6 +1,32 @@
+kind: Application
+server:
+  port: 40000
 spring:
   application:
     name: juris-core
   threads:
     virtual:
       enabled: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/juris_core_db
+    username: juris_admin
+    password: juris_secure_password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  management:
+    endpoints:
+      web:
+        exposure:
+          include: health, prometheus
+    endpoint:
+      prometheus:
+        enabled: true
+      health:
+        show-details: always
